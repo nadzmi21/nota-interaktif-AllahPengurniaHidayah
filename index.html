@@ -1,0 +1,797 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123d32">
+<title>Allah Pengurnia Hidayah | Pendidikan Islam Tingkatan 2</title>
+
+<style>
+:root {
+  --green: #174b3c;
+  --green2: #246b53;
+  --gold: #d5ad62;
+  --cream: #faf8f1;
+  --white: #ffffff;
+  --ink: #24352e;
+  --muted: #718078;
+  --border: #e5e9e3;
+  --red: #b94747;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.65;
+}
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+header {
+  background: linear-gradient(135deg,#123d32,#246b53);
+  color: white;
+  padding: 22px 6%;
+}
+.nav {
+  max-width: 1120px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+.brand { font-weight: 800; letter-spacing: .4px; }
+.nav-links { display:flex; gap:17px; flex-wrap:wrap; }
+.nav-links a {
+  color:white; text-decoration:none; font-size:13px;
+}
+.hero {
+  max-width:1120px;
+  margin:auto;
+  padding:65px 6% 75px;
+  color:white;
+  background:linear-gradient(135deg,#123d32,#246b53);
+}
+.hero-label {
+  color:#f2d99f;
+  font-size:12px;
+  letter-spacing:2px;
+  font-weight:bold;
+}
+.hero h1 {
+  font-size:clamp(34px,6vw,58px);
+  line-height:1.12;
+  max-width:700px;
+  margin:17px 0;
+}
+.hero p { max-width:650px; color:#e4eee8; }
+.hero-meta { display:flex; gap:10px; flex-wrap:wrap; margin-top:24px; }
+.pill {
+  border:1px solid #ffffff55;
+  padding:7px 13px;
+  border-radius:30px;
+  font-size:12px;
+}
+.container { max-width:1050px; margin: auto; padding:0 20px; }
+.section { padding:48px 0; }
+.section-title { margin-bottom:22px; }
+.section-title small {
+  color:var(--green2); font-weight:bold; letter-spacing:1.5px;
+}
+.section-title h2 { margin:5px 0; font-size:28px; color:var(--green); }
+.card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:24px;
+  margin-bottom:18px;
+  box-shadow:0 5px 20px #163b2910;
+}
+.card h3 { margin-top:0; color:var(--green); }
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+}
+input, select {
+  width:100%;
+  padding:12px 13px;
+  border:1px solid #d8dfd9;
+  border-radius:9px;
+  background:white;
+  margin-top:6px;
+}
+.field { margin-bottom:15px; }
+label { font-size:14px; font-weight:bold; }
+.btn {
+  display:inline-block;
+  border:0;
+  border-radius:9px;
+  padding:12px 20px;
+  background:var(--green);
+  color:white;
+  font-weight:bold;
+}
+.btn:hover { background:var(--green2); }
+.btn.gold { background:#bd9346; color:#fff; }
+.btn.secondary { background:#edf3ee; color:var(--green); }
+.btn:disabled { opacity:.5; cursor:not-allowed; }
+.note {
+  background:#f0f5ef;
+  border-left:4px solid var(--green2);
+  padding:14px 17px;
+  border-radius:7px;
+}
+.arabic {
+  font-family:"Traditional Arabic","Amiri","Noto Naskh Arabic",serif;
+  font-size:clamp(27px,5vw,38px);
+  direction:rtl;
+  line-height:2.1;
+  text-align:center;
+  color:#174b3c;
+}
+.arabic-part { font-size:29px; direction:rtl; text-align:right; line-height:2; }
+.translation {
+  background:#f7f8f3;
+  border-radius:10px;
+  padding:14px;
+  margin-top:10px;
+}
+.number {
+  display:inline-flex;
+  width:29px;height:29px;
+  border-radius:50%;
+  background:#e7efe8;
+  color:var(--green);
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+  margin-right:7px;
+}
+.activity {
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:17px;
+  margin-bottom:13px;
+}
+.activity button { margin:5px 5px 5px 0; }
+.feedback { font-size:14px; font-weight:bold; margin-top:8px; }
+.progress {
+  background:#e6ece6;
+  height:9px;
+  border-radius:20px;
+  overflow:hidden;
+}
+.progress-fill {
+  background:#32805e;
+  height:100%;
+  width:0%;
+  transition:.3s;
+}
+.question { font-weight:bold; margin:15px 0; }
+.option {
+  display:block;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  margin:8px 0;
+  cursor:pointer;
+}
+.option:hover { background:#f0f5ef; }
+.option input { width:auto; margin:0 8px 0 0; }
+.result {
+  text-align:center;
+  padding:30px 15px;
+  background:#f0f6f0;
+  border-radius:14px;
+}
+.result-score { font-size:48px; color:var(--green); font-weight:800; }
+.hidden { display:none !important; }
+footer {
+  background:#123d32;
+  color:#e6eee8;
+  padding:25px;
+  text-align:center;
+  font-size:13px;
+}
+.small { font-size:13px; color:var(--muted); }
+.status { font-size:13px; margin-top:10px; }
+@media(max-width:600px) {
+  .hero { padding-top:45px; }
+  .nav-links { gap:10px; }
+  .card { padding:18px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">✦ PENDIDIKAN ISLAM</div>
+    <nav class="nav-links">
+      <a href="#pendaftaran">Pendaftaran</a>
+      <a href="#pembelajaran">Pembelajaran</a>
+      <a href="#aktiviti">Aktiviti</a>
+      <a href="#kuiz">Kuiz</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-label">BIDANG AL-QURAN · TINGKATAN 2</div>
+  <h1>Allah Pengurnia Hidayah</h1>
+  <p>Menghayati Surah Ali-Imran ayat 8 dan memahami kepentingan memohon agar hati sentiasa ditetapkan dalam hidayah Allah SWT.</p>
+  <div class="hero-meta">
+    <span class="pill">Pendidikan Islam</span>
+    <span class="pill">Surah Ali-Imran: 8</span>
+    <span class="pill">Pembelajaran Interaktif</span>
+  </div>
+</section>
+
+<main class="container">
+
+<section class="section" id="pendaftaran">
+  <div class="section-title">
+    <small>SELAMAT DATANG</small>
+    <h2>Pendaftaran Murid</h2>
+    <p>Daftarkan maklumat sebelum memulakan pembelajaran.</p>
+  </div>
+
+  <div class="card">
+    <div class="field">
+      <label for="nama">Nama murid</label>
+      <input id="nama" type="text" placeholder="Masukkan nama penuh murid">
+    </div>
+    <div class="field">
+      <label for="kelas">Pilih kelas</label>
+      <select id="kelas">
+        <option value="">-- Pilih kelas --</option>
+        <option value="2 Farabi">2 Farabi</option>
+        <option value="2 Ibn Kathir">2 Ibn Kathir</option>
+        <option value="2 Biruni">2 Biruni</option>
+      </select>
+    </div>
+    <button class="btn" onclick="daftarMurid()">Mula Pembelajaran →</button>
+    <p id="statusDaftar" class="status" aria-live="polite"></p>
+    <p id="paparMurid" class="note hidden"></p>
+  </div>
+</section>
+
+<section class="section" id="pembelajaran">
+  <div class="section-title">
+    <small>01 · KENALI PEMBELAJARAN</small>
+    <h2>Standard dan Objektif Pembelajaran</h2>
+  </div>
+
+  <div class="card">
+    <h3>Standard Kandungan</h3>
+    <p>Membaca dan menghafaz ayat 8 Surah Ali-Imran serta mengamalkannya secara beradab dan istiqamah.</p>
+    <h3>Standard Pembelajaran</h3>
+    <ol>
+      <li>Membaca ayat 8 Surah Ali-Imran dengan betul, lancar serta bertajwid.</li>
+      <li>Menyatakan sekurang-kurangnya tiga intisari ayat 8 Surah Ali-Imran.</li>
+      <li>Menghafaz ayat 8 Surah Ali-Imran dengan betul, lancar serta bertajwid.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Objektif Pembelajaran</h3>
+    <p>Pada akhir pembelajaran, murid dapat:</p>
+    <ol>
+      <li>Membaca Surah Ali-Imran ayat 8 dengan betul dan bertajwid.</li>
+      <li>Menyatakan sekurang-kurangnya tiga intisari ayat.</li>
+      <li>Menghafaz Surah Ali-Imran ayat 8 dengan betul, lancar dan bertajwid.</li>
+    </ol>
+  </div>
+
+  <div class="section-title">
+    <small>02 · BACA DAN HAYATI</small>
+    <h2>Surah Ali-Imran Ayat 8</h2>
+  </div>
+
+  <div class="card">
+    <p class="small">Surah Ali-Imran · Ayat 8</p>
+    <div class="arabic">
+      رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً إِنَّكَ أَنْتَ الْوَهَّابُ ۝٨
+    </div>
+    <div class="translation">
+      <strong>Maksud ayat:</strong>
+      <p>Wahai Tuhan kami! Janganlah Engkau memesongkan hati kami sesudah Engkau memberikan petunjuk kepada kami, dan kurniakanlah kepada kami limpahan rahmat daripada sisi-Mu. Sesungguhnya Engkaulah Tuhan Yang Maha Pemberi kurnia.</p>
+    </div>
+    <div class="note">
+      <strong>Fokus penghayatan:</strong> Kita hendaklah sentiasa berdoa agar Allah SWT menetapkan hati kita dalam keimanan dan memberikan rahmat-Nya.
+    </div>
+  </div>
+
+  <div class="section-title">
+    <small>03 · FAHAMI POTONGAN AYAT</small>
+    <h2>Ayat dan Maksud</h2>
+  </div>
+
+  <div class="card">
+    <div class="activity">
+      <span class="number">1</span>
+      <div class="arabic-part">رَبَّنَا لَا تُزِغْ قُلُوبَنَا</div>
+      <div class="translation">Wahai Tuhan kami, janganlah Engkau memesongkan hati kami.</div>
+    </div>
+    <div class="activity">
+      <span class="number">2</span>
+      <div class="arabic-part">بَعْدَ إِذْ هَدَيْتَنَا</div>
+      <div class="translation">Sesudah Engkau memberikan petunjuk (hidayah) kepada kami.</div>
+    </div>
+    <div class="activity">
+      <span class="number">3</span>
+      <div class="arabic-part">وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً</div>
+      <div class="translation">Dan kurniakanlah kepada kami limpahan rahmat daripada sisi-Mu.</div>
+    </div>
+    <div class="activity">
+      <span class="number">4</span>
+      <div class="arabic-part">إِنَّكَ أَنْتَ الْوَهَّابُ</div>
+      <div class="translation">Sesungguhnya Engkaulah Tuhan Yang Maha Pemberi kurnia.</div>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <small>04 · INTISARI AYAT</small>
+    <h2>Lima Pengajaran Utama</h2>
+  </div>
+
+  <div class="card">
+    <ol>
+      <li>Umat Islam perlu berdoa agar ditetapkan hati dalam hidayah. Antara doa tersebut ialah doa dalam ayat 8 Surah Ali-Imran.</li>
+      <li>Allah memelihara hati orang beriman dalam keimanan sebagai tanda rahmat dan kasih sayang-Nya.</li>
+      <li>Allah suka memberikan hidayah dan rahmat kepada hamba-Nya agar mereka terus kekal berada dalam keimanan.</li>
+      <li>Allah memberikan hidayah kepada sesiapa yang dikehendaki-Nya kerana hidayah itu milik-Nya secara mutlak.</li>
+      <li>Tiada jaminan seseorang akan kekal berada dalam hidayah Allah kerana mereka boleh terkeluar daripada landasan iman.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="aktiviti">
+  <div class="section-title">
+    <small>05 · UJI KEFAHAMAN</small>
+    <h2>Aktiviti Interaktif</h2>
+    <p>Jawab aktiviti berikut sebelum mencuba kuiz akhir.</p>
+  </div>
+
+  <div class="card">
+    <h3>Aktiviti 1: Pilih Maksud yang Betul</h3>
+    <div class="activity">
+      <div class="arabic-part">رَبَّنَا لَا تُزِغْ قُلُوبَنَا</div>
+      <p>Apakah maksud potongan ayat tersebut?</p>
+      <button class="btn secondary" onclick="semakAktiviti(1,0)">A. Kurniakan rahmat kepada kami</button>
+      <button class="btn secondary" onclick="semakAktiviti(1,1)">B. Jangan memesongkan hati kami</button>
+      <button class="btn secondary" onclick="semakAktiviti(1,0)">C. Engkaulah Maha Pemberi</button>
+      <div id="feedback1" class="feedback" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Aktiviti 2: Betul atau Salah?</h3>
+    <div class="activity">
+      <p>Hidayah adalah milik Allah SWT secara mutlak.</p>
+      <button class="btn secondary" onclick="semakAktiviti(2,1)">Betul</button>
+      <button class="btn secondary" onclick="semakAktiviti(2,0)">Salah</button>
+      <div id="feedback2" class="feedback" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Aktiviti 3: Soalan KBAT</h3>
+    <p>Mengapakah kita perlu sentiasa berdoa agar hati ditetapkan dalam hidayah Allah?</p>
+    <textarea id="jawapanKBAT" rows="3" style="width:100%;padding:12px;border:1px solid #d8dfd9;border-radius:9px" placeholder="Tulis jawapan anda di sini..."></textarea>
+    <button class="btn" onclick="semakKBAT()">Hantar Jawapan</button>
+    <p id="feedbackKBAT" class="feedback" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="section" id="kuiz">
+  <div class="section-title">
+    <small>06 · PENILAIAN AKHIR</small>
+    <h2>Kuiz Pengukuhan</h2>
+    <p>Jawab 10 soalan untuk menguji penguasaan anda.</p>
+  </div>
+
+  <div id="kuizBelumDaftar" class="note">
+    Sila lengkapkan pendaftaran murid terlebih dahulu sebelum menjawab kuiz.
+  </div>
+
+  <div id="ruangKuiz" class="card hidden">
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      <strong id="nomborSoalan">Soalan 1 daripada 10</strong>
+      <span id="peratusKemajuan" class="small">0% selesai</span>
+    </div>
+    <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+    <div id="soalanKuiz" class="question"></div>
+    <div id="pilihanKuiz"></div>
+    <p id="feedbackKuiz" class="feedback" aria-live="polite"></p>
+    <div style="display:flex;justify-content:space-between;gap:10px;margin-top:20px">
+      <button class="btn secondary" id="btnKembali" onclick="soalanSebelum()" disabled>Kembali</button>
+      <button class="btn" id="btnSeterusnya" onclick="soalanSeterusnya()">Seterusnya →</button>
+    </div>
+  </div>
+
+  <div id="keputusan" class="card hidden">
+    <div class="result">
+      <p>KEPUTUSAN KUIZ</p>
+      <div class="result-score" id="markahAkhir">0/10</div>
+      <h3 id="ucapanAkhir">Tahniah!</h3>
+      <p id="peratusAkhir"></p>
+      <p id="namaKeputusan"></p>
+    </div>
+    <div class="card">
+      <h3>Semakan Jawapan</h3>
+      <div id="semakanJawapan"></div>
+    </div>
+    <p id="statusSimpanan" class="status" aria-live="polite"></p>
+    <button class="btn" onclick="ulangKuiz()">Cuba Kuiz Semula</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>Pendidikan Islam Tingkatan 2</strong>
+  <p>Allah Pengurnia Hidayah · Surah Ali-Imran Ayat 8</p>
+  <p>Belajar, memahami dan mengamalkan ilmu dalam kehidupan.</p>
+</footer>
+
+<script>
+// ============================================
+// TETAPAN GOOGLE APPS SCRIPT
+// ============================================
+
+// Masukkan URL Web App yang berakhir dengan /exec
+// selepas Google Apps Script disediakan.
+
+const GOOGLE_SCRIPT_URL = "MASUKKAN_URL_WEB_APP_DI_SINI";
+
+
+// ============================================
+// DATA MURID
+// ============================================
+
+let murid = {
+  nama: "",
+  kelas: ""
+};
+
+function daftarMurid() {
+  const nama = document.getElementById("nama").value.trim();
+  const kelas = document.getElementById("kelas").value;
+  const status = document.getElementById("statusDaftar");
+
+  if (!nama || !kelas) {
+    status.textContent = "Sila masukkan nama dan pilih kelas dahulu.";
+    status.style.color = "#b94747";
+    return;
+  }
+
+  murid.nama = nama;
+  murid.kelas = kelas;
+
+  document.getElementById("paparMurid").textContent =
+    "Selamat belajar, " + nama + "! Kelas: " + kelas;
+  document.getElementById("paparMurid").classList.remove("hidden");
+
+  status.textContent = "Pendaftaran berjaya. Anda boleh meneruskan pembelajaran.";
+  status.style.color = "#246b53";
+
+  document.getElementById("kuizBelumDaftar").classList.add("hidden");
+  document.getElementById("ruangKuiz").classList.remove("hidden");
+
+  document.getElementById("kuiz").scrollIntoView({behavior:"smooth"});
+}
+
+
+// ============================================
+// AKTIVITI INTERAKTIF
+// ============================================
+
+function semakAktiviti(nombor, betul) {
+  const feedback = document.getElementById("feedback" + nombor);
+
+  if (betul) {
+    feedback.textContent = "✓ Betul! Syabas, jawapan anda tepat.";
+    feedback.style.color = "#246b53";
+  } else {
+    feedback.textContent = "✗ Belum tepat. Cuba fikirkan semula.";
+    feedback.style.color = "#b94747";
+  }
+}
+
+function semakKBAT() {
+  const jawapan = document.getElementById("jawapanKBAT").value.trim();
+  const feedback = document.getElementById("feedbackKBAT");
+
+  if (jawapan.length < 10) {
+    feedback.textContent = "Sila berikan jawapan yang lebih lengkap.";
+    feedback.style.color = "#b94747";
+    return;
+  }
+
+  feedback.textContent =
+    "Terima kasih! Antara sebabnya ialah hati manusia boleh berubah, maka kita perlu sentiasa memohon keteguhan iman daripada Allah.";
+  feedback.style.color = "#246b53";
+}
+
+
+// ============================================
+// BANK SOALAN KUIZ
+// ============================================
+
+const soalan = [
+  {
+    q:"Surah Ali-Imran ayat 8 mengandungi doa agar Allah...",
+    p:["Memberikan kekayaan","Menetapkan hati dalam hidayah","Memanjangkan umur","Mengurniakan kemenangan"],
+    a:1,
+    e:"Ayat ini mengandungi doa agar hati tidak disesatkan selepas menerima hidayah."
+  },
+  {
+    q:"Apakah maksud رَبَّنَا لَا تُزِغْ قُلُوبَنَا?",
+    p:["Wahai Tuhan kami, jangan memesongkan hati kami","Wahai Tuhan kami, berikan kekayaan","Wahai Tuhan kami, ampunkan dosa kami","Wahai Tuhan kami, berikan kesihatan"],
+    a:0,
+    e:"Maksudnya ialah Wahai Tuhan kami, janganlah Engkau memesongkan hati kami."
+  },
+  {
+    q:"Apakah maksud هَدَيْتَنَا?",
+    p:["Engkau mengampuni kami","Engkau memberikan petunjuk kepada kami","Engkau memberikan rezeki kepada kami","Engkau menguji kami"],
+    a:1,
+    e:"Hidayah bermaksud petunjuk daripada Allah SWT."
+  },
+  {
+    q:"Apakah maksud الْوَهَّابُ?",
+    p:["Maha Pengampun","Maha Mengetahui","Maha Pemberi kurnia","Maha Perkasa"],
+    a:2,
+    e:"Al-Wahhab bermaksud Allah Yang Maha Pemberi kurnia."
+  },
+  {
+    q:"Siapakah pemilik hidayah secara mutlak?",
+    p:["Manusia","Malaikat","Para nabi","Allah SWT"],
+    a:3,
+    e:"Hidayah adalah milik Allah SWT secara mutlak."
+  },
+  {
+    q:"Apakah yang dimohon dalam وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً?",
+    p:["Kekayaan dunia","Limpahan rahmat daripada Allah","Pangkat dan kedudukan","Kekuatan fizikal"],
+    a:1,
+    e:"Potongan ayat ini bermaksud kurniakanlah kepada kami limpahan rahmat daripada sisi-Mu."
+  },
+  {
+    q:"Mengapakah umat Islam perlu sentiasa berdoa agar hati ditetapkan dalam iman?",
+    p:["Kerana hati manusia boleh berubah","Kerana doa tidak penting","Kerana hidayah milik manusia","Kerana iman tidak perlu dijaga"],
+    a:0,
+    e:"Manusia perlu memohon keteguhan hati kerana mereka tidak mempunyai jaminan untuk kekal dalam hidayah."
+  },
+  {
+    q:"Apakah sikap yang sesuai selepas menerima hidayah Allah?",
+    p:["Bersikap sombong","Meninggalkan ibadah","Bersyukur dan istiqamah","Memandang rendah orang lain"],
+    a:2,
+    e:"Kita hendaklah bersyukur, menjaga iman dan istiqamah dalam ketaatan."
+  },
+  {
+    q:"Antara berikut, yang manakah pengajaran Surah Ali-Imran ayat 8?",
+    p:["Tidak perlu berdoa","Memohon rahmat dan keteguhan iman","Hidayah boleh dibeli","Manusia menentukan segalanya"],
+    a:1,
+    e:"Ayat ini mengajar kita supaya memohon rahmat dan keteguhan iman daripada Allah."
+  },
+  {
+    q:"Apakah tindakan yang menunjukkan penghayatan ayat 8 Surah Ali-Imran?",
+    p:["Meninggalkan solat","Berputus asa daripada rahmat Allah","Sentiasa berdoa dan menjaga keimanan","Mengabaikan nasihat yang baik"],
+    a:2,
+    e:"Berdoa dan menjaga keimanan merupakan antara cara menghayati pengajaran ayat ini."
+  }
+];
+
+let indeks = 0;
+let jawapanMurid = Array(soalan.length).fill(null);
+let kuizSelesai = false;
+let sedangHantar = false;
+
+
+// ============================================
+// PAPAR SOALAN
+// ============================================
+
+function paparSoalan() {
+  const item = soalan[indeks];
+
+  document.getElementById("nomborSoalan").textContent =
+    "Soalan " + (indeks + 1) + " daripada " + soalan.length;
+
+  document.getElementById("peratusKemajuan").textContent =
+    Math.round(((indeks + 1) / soalan.length) * 100) + "%";
+
+  document.getElementById("progressFill").style.width =
+    ((indeks + 1) / soalan.length) * 100 + "%";
+
+  document.getElementById("soalanKuiz").textContent = item.q;
+
+  const pilihan = document.getElementById("pilihanKuiz");
+  pilihan.innerHTML = "";
+
+  item.p.forEach((teks, i) => {
+    const label = document.createElement("label");
+    label.className = "option";
+
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "jawapan";
+    radio.value = i;
+    radio.checked = jawapanMurid[indeks] === i;
+    radio.addEventListener("change", () => {
+      jawapanMurid[indeks] = i;
+      document.getElementById("feedbackKuiz").textContent = "";
+    });
+
+    label.appendChild(radio);
+    label.appendChild(document.createTextNode(teks));
+    pilihan.appendChild(label);
+  });
+
+  document.getElementById("btnKembali").disabled = indeks === 0;
+
+  document.getElementById("btnSeterusnya").textContent =
+    indeks === soalan.length - 1 ? "Hantar Kuiz ✓" : "Seterusnya →";
+
+  document.getElementById("feedbackKuiz").textContent = "";
+}
+
+function soalanSebelum() {
+  if (indeks > 0) {
+    indeks--;
+    paparSoalan();
+  }
+}
+
+function soalanSeterusnya() {
+  if (jawapanMurid[indeks] === null) {
+    document.getElementById("feedbackKuiz").textContent =
+      "Sila pilih satu jawapan sebelum meneruskan.";
+    document.getElementById("feedbackKuiz").style.color = "#b94747";
+    return;
+  }
+
+  if (indeks < soalan.length - 1) {
+    indeks++;
+    paparSoalan();
+  } else {
+    paparKeputusan();
+  }
+}
+
+
+// ============================================
+// KIRA MARKAH DAN PAPAR KEPUTUSAN
+// ============================================
+
+function paparKeputusan() {
+  if (kuizSelesai) return;
+
+  kuizSelesai = true;
+
+  let markah = 0;
+
+  soalan.forEach((item, i) => {
+    if (jawapanMurid[i] === item.a) markah++;
+  });
+
+  const peratus = Math.round((markah / soalan.length) * 100);
+
+  document.getElementById("ruangKuiz").classList.add("hidden");
+  document.getElementById("keputusan").classList.remove("hidden");
+
+  document.getElementById("markahAkhir").textContent =
+    markah + "/" + soalan.length;
+
+  document.getElementById("peratusAkhir").textContent =
+    "Peratus pencapaian: " + peratus + "%";
+
+  document.getElementById("namaKeputusan").textContent =
+    murid.nama + " · " + murid.kelas;
+
+  document.getElementById("ucapanAkhir").textContent =
+    peratus >= 80 ? "Cemerlang! Teruskan usaha." :
+    peratus >= 50 ? "Bagus! Teruskan ulang kaji." :
+    "Teruskan berusaha. Anda boleh berjaya!";
+
+  let semakan = "";
+
+  soalan.forEach((item, i) => {
+    const betul = jawapanMurid[i] === item.a;
+
+    semakan += `
+      <div class="activity">
+        <strong>Soalan ${i + 1}</strong>
+        <p>${item.q}</p>
+        <p>${betul ? "✓ Jawapan betul" : "✗ Jawapan belum tepat"}</p>
+        <p class="small">Jawapan: ${item.p[item.a]}</p>
+        <p class="small">${item.e}</p>
+      </div>
+    `;
+  });
+
+  document.getElementById("semakanJawapan").innerHTML = semakan;
+
+  hantarKeGoogleSheets(markah, peratus);
+}
+
+
+// ============================================
+// HANTAR KE GOOGLE SHEETS
+// ============================================
+
+async function hantarKeGoogleSheets(markah, peratus) {
+  const status = document.getElementById("statusSimpanan");
+
+  if (!GOOGLE_SCRIPT_URL ||
+      GOOGLE_SCRIPT_URL === "MASUKKAN_URL_WEB_APP_DI_SINI") {
+    status.textContent =
+      "URL Google Apps Script belum dimasukkan. Keputusan dipaparkan tetapi belum dihantar ke Google Sheets.";
+    status.style.color = "#a36b18";
+    return;
+  }
+
+  if (sedangHantar) return;
+  sedangHantar = true;
+
+  status.textContent = "Sedang menghantar keputusan...";
+  status.style.color = "#a36b18";
+
+  const data = new URLSearchParams();
+  data.append("nama", murid.nama);
+  data.append("kelas", murid.kelas);
+  data.append("markah", markah);
+  data.append("jumlahSoalan", soalan.length);
+  data.append("peratus", peratus);
+
+  try {
+    await fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      body: data
+    });
+
+    status.textContent =
+      "Permintaan penghantaran telah dibuat. Sila semak Google Sheets untuk mengesahkan rekod diterima.";
+    status.style.color = "#246b53";
+
+  } catch (error) {
+    status.textContent =
+      "Penghantaran gagal. Sila semak sambungan internet dan URL Web App.";
+    status.style.color = "#b94747";
+    sedangHantar = false;
+  }
+}
+
+
+// ============================================
+// ULANG KUIZ
+// ============================================
+
+function ulangKuiz() {
+  indeks = 0;
+  jawapanMurid = Array(soalan.length).fill(null);
+  kuizSelesai = false;
+  sedangHantar = false;
+
+  document.getElementById("keputusan").classList.add("hidden");
+  document.getElementById("ruangKuiz").classList.remove("hidden");
+
+  paparSoalan();
+
+  document.getElementById("kuiz").scrollIntoView({
+    behavior:"smooth"
+  });
+}
+
+paparSoalan();
+
+</script>
+</body>
+</html>
